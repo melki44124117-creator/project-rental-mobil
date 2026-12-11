@@ -1,0 +1,178 @@
+﻿
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Owner - Numpang ID</title>
+
+    <link rel="stylesheet" href="gaya.css">
+</head>
+
+<body>
+    <div class="app">
+
+        <!-- Sidebar -->
+        <aside class="side">
+            <div class="merek">
+                <img
+                    src="assets/logo-numpang-sidebar.png"
+                    alt="Logo Numpang ID"
+                    class="logo-sidebar"
+                >
+
+                <small>Owner</small>
+            </div>
+
+            <!-- Menu Navigasi -->
+            <nav class="role-menu">
+
+                <a href="#" onclick="bukaHalaman('Beranda'); return false;">
+                    Beranda
+                </a>
+
+                <a href="#" onclick="bukaHalaman('Tren bisnis'); return false;">
+                    Tren bisnis
+                </a>
+
+                <a href="#" onclick="bukaHalaman('Okupansi armada'); return false;">
+                    Okupansi armada
+                </a>
+
+                <a href="#" onclick="bukaHalaman('Armada'); return false;">
+                    Armada
+                </a>
+
+                <a href="#" onclick="bukaHalaman('Booking'); return false;">
+                    Booking
+                </a>
+
+                <a href="#" onclick="bukaHalaman('Jadwal'); return false;">
+                    Jadwal
+                </a>
+
+                <a href="#" onclick="bukaHalaman('Persetujuan'); return false;">
+                    Persetujuan
+                </a>
+
+                <a href="#" onclick="bukaHalaman('Payroll'); return false;">
+                    Payroll
+                </a>
+
+                <a href="#" onclick="bukaHalaman('Servis dan perawatan'); return false;">
+                    Servis dan perawatan
+                </a>
+
+                <a href="#" onclick="bukaHalaman('Dokumen kendaraan'); return false;">
+                    Dokumen kendaraan
+                </a>
+
+                <a href="#" onclick="bukaHalaman('Laporan'); return false;">
+                    Laporan
+                </a>
+
+                <a href="#" onclick="bukaHalaman('Ekspor CSV'); return false;">
+                    Ekspor CSV
+                </a>
+
+                <a href="#" onclick="bukaHalaman('Log aktivitas'); return false;">
+                    Log aktivitas
+                </a>
+
+                <a href="#" onclick="bukaHalaman('Data master'); return false;">
+                    Data master
+                </a>
+
+                <a href="#" onclick="bukaHalaman('Tiket bantuan'); return false;">
+                    Tiket bantuan
+                </a>
+
+            </nav>
+        </aside>
+
+        <!-- Header -->
+        
+<header class="top">
+
+    <h1 id="judul">Beranda</h1>
+
+    <div class="kanan">
+
+        <!-- IKON NOTIFIKASI -->
+        <div class="lonceng">
+
+            <button
+                type="button"
+                class="tombol-ikon"
+                id="tombolNotifikasi"
+                aria-label="Notifikasi"
+            >
+                ðŸ””
+
+                <span
+                    class="lencana"
+                    id="jumlahNotifikasi"
+                    hidden
+                >0</span>
+
+            </button>
+
+            <!-- PANEL NOTIFIKASI -->
+            <div class="panel-notif" id="panelNotifikasi">
+
+                <div class="kepala-notif">
+
+                    <span>Notifikasi</span>
+
+                    <button
+                        type="button"
+                        id="tandaiSemua"
+                    >
+                        Tandai semua dibaca
+                    </button>
+
+                </div>
+
+                <div id="daftarNotifikasi">
+
+                    <p class="notif-kosong">
+                        Belum ada notifikasi.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <span id="nama">owner baik hati</span>
+
+        <button class="tombol" onclick="keluar()">
+            Keluar
+        </button>
+
+    </div>
+
+</header>
+
+
+        <!-- Konten Utama -->
+        <main
+            class="isi dashboard-content"
+            id="konten"
+        ></main>
+
+    </div>
+
+    <!-- Konfigurasi Role -->
+    <script>
+        const ROLE = "owner";
+    </script>
+
+    <!-- File JavaScript -->
+    <script src="api-sync.js"></script>
+    <script>NumpangBoot(["modul.js", "owner.js", "owner-booking.js", "owner-bisnis.js", "owner-operasional.js"]);</script>
+</body>
+</html>

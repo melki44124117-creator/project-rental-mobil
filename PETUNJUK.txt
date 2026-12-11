@@ -1,0 +1,28 @@
+NUMPANG ID - SISTEM PERSEWAAN MOBIL TERPADU (BACKEND NODE.JS + MYSQL XAMPP)
+
+Cara menjalankan server:
+1. Buka XAMPP Control Panel -> Klik Start pada module MySQL (port 3306, user: root, password kosong)
+2. Buka terminal di folder ini (numpang-id-login-final_2)
+3. Jalankan: npm install (jika belum)
+4. (Opsional jika ingin memindahkan data dari numpang.db): npm run migrate
+5. Jalankan server: npm start
+6. Buka browser:
+   - Login Staff / Owner : http://localhost:3000/index.html
+   - Halaman Booking     : http://localhost:3000/booking.html
+   - phpMyAdmin XAMPP    : http://localhost/phpmyadmin (database: numpang_id)
+
+Konfigurasi MySQL (opsional via environment variable):
+- MYSQL_HOST     (default: 127.0.0.1)
+- MYSQL_PORT     (default: 3306)
+- MYSQL_USER     (default: root)
+- MYSQL_PASSWORD (default: "")
+- MYSQL_DATABASE (default: numpang_id)
+
+Foto berkas KTP/SIM & inspeksi disimpan di folder: uploads/
+
+Akun demo bawaan:
+- Owner              : owner / owner123
+- Admin IT           : adminit / admin123
+- Staff Administrasi : administrasi / admin123
+- Staff Lapangan     : lapangan / lapangan123
+- Staff Keuangan     : keuangan / uang123

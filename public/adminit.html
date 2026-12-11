@@ -1,0 +1,160 @@
+﻿
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Admin IT - Numpang ID</title>
+
+    <link rel="stylesheet" href="gaya.css">
+</head>
+
+<body>
+    <div class="app">
+
+        <!-- Sidebar -->
+        <aside class="side">
+            <div class="merek">
+                <img
+                    src="assets/logo-numpang-sidebar.png"
+                    alt="Logo Numpang ID"
+                    class="logo-sidebar"
+                >
+
+                <small>Admin IT</small>
+            </div>
+
+            <!-- Menu Navigasi -->
+            <nav class="role-menu">
+                <a href="#" onclick="bukaHalaman('Beranda'); return false;">
+                    Beranda
+                </a>
+
+                <a href="#" onclick="bukaHalaman('Manajemen user'); return false;">
+                    Manajemen user
+                </a>
+
+                <a href="#" onclick="bukaHalaman('Role dan hak akses'); return false;">
+                    Role dan hak akses
+                </a>
+
+                <a href="#" onclick="bukaHalaman('Tarif dan promo'); return false;">
+                    Tarif dan promo
+                </a>
+
+                <a href="#" onclick="bukaHalaman('Konfigurasi sistem'); return false;">
+                    Konfigurasi sistem
+                </a>
+
+                <a href="#" onclick="bukaHalaman('Integrasi'); return false;">
+                    Integrasi
+                </a>
+
+                <a href="#" onclick="bukaHalaman('Konten website'); return false;">
+                    Konten website
+                </a>
+
+                <a href="#" onclick="bukaHalaman('Backup dan restore'); return false;">
+                    Backup dan restore
+                </a>
+
+                <a href="#" onclick="bukaHalaman('Log aktivitas'); return false;">
+                    Log aktivitas
+                </a>
+
+                <a href="#" onclick="bukaHalaman('Data master'); return false;">
+                    Data master
+                </a>
+
+                <a href="#" onclick="bukaHalaman('Tiket bantuan'); return false;">
+                    Tiket bantuan
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Header -->
+        
+<header class="top">
+
+    <h1 id="judul">Beranda</h1>
+
+    <div class="kanan">
+
+        <!-- IKON NOTIFIKASI -->
+        <div class="lonceng">
+
+            <button
+                type="button"
+                class="tombol-ikon"
+                id="tombolNotifikasi"
+                aria-label="Notifikasi"
+            >
+                ðŸ””
+
+                <span
+                    class="lencana"
+                    id="jumlahNotifikasi"
+                    hidden
+                >0</span>
+
+            </button>
+
+            <!-- PANEL NOTIFIKASI -->
+            <div class="panel-notif" id="panelNotifikasi">
+
+                <div class="kepala-notif">
+
+                    <span>Notifikasi</span>
+
+                    <button
+                        type="button"
+                        id="tandaiSemua"
+                    >
+                        Tandai semua dibaca
+                    </button>
+
+                </div>
+
+                <div id="daftarNotifikasi">
+
+                    <p class="notif-kosong">
+                        Belum ada notifikasi.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <span id="nama">Admin IT</span>
+
+        <button class="tombol" onclick="keluar()">
+            Keluar
+        </button>
+
+    </div>
+
+</header>
+
+
+        <!-- Konten Utama -->
+        <main
+            class="isi dashboard-content"
+            id="konten"
+        ></main>
+
+    </div>
+
+    <!-- Konfigurasi Role -->
+    <script>
+        const ROLE = "adminit";
+    </script>
+
+    <!-- File JavaScript -->
+    <script src="api-sync.js"></script>
+    <script>NumpangBoot(["modul.js", "adminit.js", "adminit-pengaturan.js"]);</script>
+</body>
+</html>

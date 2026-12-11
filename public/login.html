@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login Internal Staff &amp; Owner - Numpang ID</title>
+    <link rel="stylesheet" href="gaya.css">
+</head>
+<body class="login-body">
+    <main class="login-page">
+        <section class="intro">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+                <div class="brand-small">Numpang<span>ID</span></div>
+                <a href="index.html" class="back-booking-link">← Kembali ke Web Booking</a>
+            </div>
+
+            <div class="intro-text">
+                <p class="welcome">PORTAL INTERNAL PERUSAHAAN</p>
+                <h1>Sistem Persewaan<br>Mobil Terpadu</h1>
+                <p>Khusus Owner, Admin IT, Staff Administrasi, Staff Lapangan, dan Staff Keuangan untuk mengelola armada, booking, operasional, dan akuntansi.</p>
+            </div>
+
+            <div class="road" aria-label="Animasi mobil berjalan">
+                <div class="road-line"></div>
+                <div class="road-car" aria-hidden="true">🚕</div>
+            </div>
+        </section>
+
+        <section class="form-area">
+            <div class="login-card">
+                <img src="assets/logo-numpang.jpeg" alt="Logo Numpang ID" class="login-logo">
+                <h2>Masuk Internal</h2>
+                <p class="subtitle">Silakan masuk menggunakan akun staff / owner Anda.</p>
+
+                <form id="loginForm">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Masukkan username" autocomplete="username" required>
+
+                    <label for="password">Password</label>
+                    <div class="password-wrap">
+                        <input type="password" id="password" placeholder="Masukkan password" autocomplete="current-password" required>
+                        <button type="button" id="showPassword" class="show-password">Lihat</button>
+                    </div>
+
+                    <p id="errorMessage" class="error-message" role="alert"></p>
+                    <button type="submit" class="login-button">Masuk</button>
+                </form>
+
+                <p class="help-text">Pelanggan ingin sewa mobil? <a href="index.html">Booking langsung tanpa login</a></p>
+
+                <div class="role-list" aria-label="Jenis pengguna">
+                    <span>Owner</span>
+                    <span>Admin IT</span>
+                    <span>Staff Administrasi</span>
+                    <span>Staff Lapangan</span>
+                    <span>Staff Keuangan</span>
+                </div>
+            </div>
+
+            <p class="copyright">© 2026 Numpang ID. All rights reserved.</p>
+        </section>
+    </main>
+
+    <section id="splashScreen" class="splash-screen">
+        <div class="splash-content">
+            <img src="assets/logo-numpang.jpeg" alt="Logo Numpang ID" class="splash-logo">
+            <h2>Perjalanan Anda Dimulai!</h2>
+            <p>Menyiapkan halaman utama...</p>
+        </div>
+        <div class="splash-road">
+            <div class="splash-road-line"></div>
+            <div class="moving-car" aria-hidden="true">🚙</div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

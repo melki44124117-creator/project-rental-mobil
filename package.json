@@ -1,0 +1,24 @@
+{
+  "name": "numpang-id",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sistem Persewaan Mobil Terpadu Numpang ID (Express + MySQL XAMPP + Web Booking & Portal Internal)",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "migrate": "node migrate-sqlite-to-mysql.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^11.8.1",
+    "express": "^4.21.2",
+    "express-rate-limit": "^8.7.1",
+    "express-session": "^1.19.0",
+    "multer": "^1.4.5-lts.2",
+    "mysql2": "^3.26.1"
+  }
+}

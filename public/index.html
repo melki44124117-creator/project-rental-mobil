@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>numpang.id - Rental Mobil Cepat Tanpa Login</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <!-- QRCode Generator Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { sans: ["Inter", "sans-serif"] },
+            colors: {
+              navy: { 800: "#1e293b", 900: "#0f172a", 950: "#020617" },
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body
+    class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-amber-400 selection:text-navy-900 pb-24 lg:pb-0"
+  >
+    <!-- Toast Notification Container -->
+    <div
+      id="toast-container"
+      class="fixed top-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"
+    ></div>
+
+    <!-- Header / Navbar -->
+    <header
+      class="bg-navy-900 text-white sticky top-0 z-40 shadow-lg border-b border-slate-800"
+    >
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2"
+      >
+        <a href="#armada" class="flex items-center gap-3 shrink-0">
+          <div
+            class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-500 flex items-center justify-center text-navy-950 font-bold text-xl shadow-md"
+          >
+            <i class="fa-solid fa-car-side"></i>
+          </div>
+          <span class="font-extrabold text-lg tracking-tight lowercase">
+            numpang<span class="text-amber-400">.id</span>
+          </span>
+        </a>
+
+        <nav class="flex items-center gap-2 sm:gap-4 text-sm">
+          <a href="#armada" class="hidden md:inline-block text-slate-300 hover:text-white transition">Armada</a>
+          <a href="#layanan" class="hidden md:inline-block text-slate-300 hover:text-white transition">Layanan</a>
+          <a href="#rating-supir" class="hidden md:inline-block text-slate-300 hover:text-white transition">Rating Supir</a>
+          <a href="#bayar-booking" class="hidden md:inline-block text-slate-300 hover:text-white transition">Bayar QRIS</a>
+          <a
+            href="#booking-section"
+            class="bg-amber-400 hover:bg-amber-500 text-navy-950 font-semibold px-3 sm:px-4 py-2 rounded-xl transition shadow-sm flex items-center gap-1.5 min-h-[40px]"
+          >
+            <i class="fa-solid fa-bolt"></i>
+            <span class="hidden sm:inline">Booking Cepat</span>
+            <span class="sm:hidden">Booking</span>
+          </a>
+          <a
+            href="login.html"
+            class="bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 font-semibold px-3 sm:px-3.5 py-2 rounded-xl transition flex items-center gap-1.5 min-h-[40px]"
+            title="Login Khusus Internal Staff & Owner"
+          >
+            <i class="fa-solid fa-user-lock text-amber-400"></i>
+            <span>Login Internal</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section
+      class="bg-gradient-to-br from-navy-950 via-navy-900 to-slate-900 text-white py-10 sm:py-14 border-b border-slate-800"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <div
+            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800/80 border border-slate-700 text-amber-400 text-xs font-semibold mb-4"
+          >
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>Proses Instan • QRIS Terintegrasi • Terlindungi Asuransi</span>
+          </div>
+          <h1
+            class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight mb-4"
+          >
+            Sewa Mobil Praktis
+            <span class="text-amber-400">Tanpa Ribet Login</span>
+          </h1>
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+            Pilih armada favorit Anda, tentukan layanan
+            <strong>Lepas Kunci</strong> atau <strong>Dengan Supir</strong>,
+            bayar praktis via QRIS, dan beri ulasan supir Anda — langsung terhubung ke tim internal.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Kolom Kiri -->
+        <div class="lg:col-span-7 space-y-8">
+          <!-- STEP 1: Pilih Armada Mobil -->
+          <section
+            id="armada"
+            class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+              <div class="flex items-center gap-3">
+                <span
+                  class="w-8 h-8 rounded-lg bg-navy-900 text-white font-bold flex items-center justify-center text-sm"
+                  >1</span
+                >
+                <h2 class="text-lg sm:text-xl font-bold text-navy-900">
+                  Pilih Armada Mobil
+                </h2>
+              </div>
+              <button
+                type="button"
+                onclick="window.refreshDataPublic(true)"
+                class="text-xs font-semibold text-emerald-700 hover:text-emerald-800 flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg transition"
+                title="Ambil data mobil dan harga terbaru dari database"
+              >
+                <i class="fa-solid fa-rotate"></i>
+                <span>Segarkan Harga &amp; Armada</span>
+              </button>
+            </div>
+            <div id="car-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+          </section>
+
+          <!-- STEP 2: Pilih Tipe Layanan -->
+          <section
+            id="layanan"
+            class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200"
+          >
+            <div class="flex items-center gap-3 mb-5">
+              <span
+                class="w-8 h-8 rounded-lg bg-navy-900 text-white font-bold flex items-center justify-center text-sm"
+                >2</span
+              >
+              <h2 class="text-lg sm:text-xl font-bold text-navy-900">
+                Pilih Tipe Layanan
+              </h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="cursor-pointer relative">
+                <input
+                  type="radio"
+                  name="serviceType"
+                  id="radio-lepas-kunci"
+                  value="lepas_kunci"
+                  class="peer sr-only"
+                  checked
+                  onchange="window.setServiceMode('lepas_kunci')"
+                />
+                <div
+                  class="p-4 rounded-xl border-2 border-slate-200 bg-slate-50/50 peer-checked:border-navy-900 peer-checked:bg-navy-900/5 transition-all h-full flex flex-col justify-between"
+                >
+                  <div class="flex items-start justify-between gap-2 mb-2">
+                    <div
+                      class="w-10 h-10 rounded-lg bg-navy-900/10 text-navy-900 flex items-center justify-center text-lg"
+                    >
+                      <i class="fa-solid fa-key"></i>
+                    </div>
+                    <span
+                      class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-200 text-slate-700"
+                      >Rp 0 / hari</span
+                    >
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-navy-900 text-base">Lepas Kunci</h3>
+                    <p class="text-xs text-slate-600 mt-1">
+                      Kemudikan sendiri dengan privasi penuh. Wajib memiliki SIM A aktif &amp; menyetujui MoU asuransi.
+                    </p>
+                  </div>
+                </div>
+              </label>
+
+              <label class="cursor-pointer relative">
+                <input
+                  type="radio"
+                  name="serviceType"
+                  id="radio-dengan-supir"
+                  value="dengan_supir"
+                  class="peer sr-only"
+                  onchange="window.setServiceMode('dengan_supir')"
+                />
+                <div
+                  class="p-4 rounded-xl border-2 border-slate-200 bg-slate-50/50 peer-checked:border-emerald-600 peer-checked:bg-emerald-50/50 transition-all h-full flex flex-col justify-between"
+                >
+                  <div class="flex items-start justify-between gap-2 mb-2">
+                    <div
+                      class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg"
+                    >
+                      <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <span
+                      id="driver-rate-badge"
+                      class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-200"
+                      >+Rp 150.000 / hari</span
+                    >
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-navy-900 text-base">Dengan Supir</h3>
+                    <p class="text-xs text-slate-600 mt-1">
+                      Terima beres dengan driver berpengalaman. Dapat memilih supir sesuai kebutuhan perjalanan Anda.
+                    </p>
+                  </div>
+                </div>
+              </label>
+            </div>
+
+            <!-- Panel Lepas Kunci -->
+            <div
+              id="panel-lepas-kunci"
+              class="mt-6 space-y-4 border-t border-slate-200 pt-6"
+            >
+              <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+                <div class="flex items-start gap-3">
+                  <div class="text-amber-600 text-xl mt-0.5">
+                    <i class="fa-solid fa-id-card"></i>
+                  </div>
+                  <div class="flex-1">
+                    <h4 class="font-bold text-amber-950 text-sm">
+                      Syarat Wajib: Kepemilikan SIM A Aktif
+                    </h4>
+                    <p class="text-xs text-amber-800 mt-1 leading-relaxed">
+                      Untuk layanan <strong>Lepas Kunci</strong>, penyewa
+                      <strong>wajib menunjukkan SIM A asli yang masih berlaku</strong>
+                      saat serah terima unit.
+                    </p>
+                    <label class="mt-3 flex items-start gap-2.5 cursor-pointer select-none">
+                      <input
+                        type="checkbox"
+                        id="check-sim"
+                        onchange="window.updateCalculation()"
+                        class="mt-0.5 w-4 h-4 rounded border-amber-400 text-navy-900 focus:ring-navy-900"
+                      />
+                      <span class="text-xs font-semibold text-amber-950">
+                        Saya menyatakan memiliki SIM A yang masih berlaku dan siap menunjukkannya saat serah terima mobil.
+                      </span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-slate-900 text-white rounded-xl p-4 sm:p-5 border border-slate-700 shadow-inner">
+                <div class="flex items-center gap-2 text-amber-400 font-bold text-sm mb-2">
+                  <i class="fa-solid fa-file-contract"></i>
+                  <span>PERJANJIAN / MoU DIGITAL LEPAS KUNCI</span>
+                </div>
+                <div
+                  id="mou-sistem"
+                  class="bg-slate-800/80 border border-slate-700 rounded-lg p-3.5 text-xs sm:text-sm text-slate-200 leading-relaxed"
+                >
+                  <p class="font-medium text-white mb-1.5">
+                    Pasal Tanggung Jawab Masa Perbaikan Bengkel:
+                  </p>
+                  <p class="text-amber-300 font-semibold">
+                    "Jika terjadi kerusakan dan mobil harus masuk bengkel, pihak penyewa wajib tetap membayar biaya sewa harian selama masa perbaikan di bengkel (bukan biaya perbaikan bengkelnya, karena perbaikan ditanggung asuransi)."
+                  </p>
+                </div>
+                <label class="mt-4 flex items-start gap-2.5 cursor-pointer select-none bg-slate-800/50 p-3 rounded-lg border border-slate-700 hover:border-amber-400/50 transition">
+                  <input
+                    type="checkbox"
+                    id="check-mou"
+                    onchange="window.updateCalculation()"
+                    class="mt-0.5 w-4 h-4 rounded border-slate-500 text-amber-400 focus:ring-amber-400"
+                  />
+                  <span class="text-xs font-semibold text-white">
+                    Saya telah membaca, memahami, dan menyetujui syarat &amp; ketentuan MoU di atas.
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Panel Dengan Supir -->
+            <div id="panel-dengan-supir" class="hidden mt-6 border-t border-slate-200 pt-6">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                <div>
+                  <h4 class="font-bold text-navy-900 text-base flex items-center gap-2">
+                    <i class="fa-solid fa-users text-emerald-600"></i>
+                    <span>Pilih Supir Anda</span>
+                  </h4>
+                  <p class="text-xs text-slate-500">Pilih supir yang sesuai dengan kebutuhan perjalanan Anda.</p>
+                </div>
+                <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full self-start sm:self-auto">
+                  <i class="fa-solid fa-user-check"></i> Pilih Supir
+                </span>
+              </div>
+              <div id="driver-list" class="grid grid-cols-1 gap-3"></div>
+            </div>
+          </section>
+
+          <!-- STEP 4: Rating & Ulasan Supir -->
+          <section
+            id="rating-supir"
+            class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200"
+          >
+            <div class="flex items-center gap-3 mb-4">
+              <span class="w-8 h-8 rounded-lg bg-amber-400 text-navy-950 font-bold flex items-center justify-center text-sm">
+                <i class="fa-solid fa-star"></i>
+              </span>
+              <div>
+                <h2 class="text-lg sm:text-xl font-bold text-navy-900">Beri Rating &amp; Ulasan Supir</h2>
+                <p class="text-xs text-slate-500">Sudah pernah menggunakan layanan supir kami? Bagikan penilaian Anda</p>
+              </div>
+            </div>
+
+            <form
+              id="driver-rating-form"
+              onsubmit="window.submitDriverRating(event)"
+              class="space-y-4 bg-slate-50 p-4 rounded-xl border border-slate-200"
+            >
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="rate-driver-select" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                    Pilih Supir <span class="text-red-500">*</span>
+                  </label>
+                  <select id="rate-driver-select" required class="w-full px-3 py-2.5 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm font-medium text-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900"></select>
+                </div>
+                <div>
+                  <label for="rate-reviewer-name" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                    Nama Anda <span class="text-red-500">*</span>
+                  </label>
+                  <input type="text" id="rate-reviewer-name" required placeholder="Contoh: Rina Putri" class="w-full px-3 py-2.5 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-navy-900" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                  Penilaian Bintang <span class="text-red-500">*</span>
+                </label>
+                <div id="star-rating-buttons" class="flex items-center gap-2">
+                  <button type="button" onclick="window.setRatingStars(1)" data-star="1" class="star-btn text-2xl text-amber-400 hover:scale-110 transition" aria-label="1 Bintang"><i class="fa-solid fa-star"></i></button>
+                  <button type="button" onclick="window.setRatingStars(2)" data-star="2" class="star-btn text-2xl text-amber-400 hover:scale-110 transition" aria-label="2 Bintang"><i class="fa-solid fa-star"></i></button>
+                  <button type="button" onclick="window.setRatingStars(3)" data-star="3" class="star-btn text-2xl text-amber-400 hover:scale-110 transition" aria-label="3 Bintang"><i class="fa-solid fa-star"></i></button>
+                  <button type="button" onclick="window.setRatingStars(4)" data-star="4" class="star-btn text-2xl text-amber-400 hover:scale-110 transition" aria-label="4 Bintang"><i class="fa-solid fa-star"></i></button>
+                  <button type="button" onclick="window.setRatingStars(5)" data-star="5" class="star-btn text-2xl text-amber-400 hover:scale-110 transition" aria-label="5 Bintang"><i class="fa-solid fa-star"></i></button>
+                  <span id="star-rating-label" class="ml-2 text-xs font-bold text-navy-900 bg-amber-100 px-2.5 py-1 rounded-full">5 / 5 - Sangat Memuaskan</span>
+                </div>
+              </div>
+
+              <div>
+                <label for="rate-comment" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Ulasan Singkat (Opsional)</label>
+                <textarea id="rate-comment" rows="2" placeholder="Ceritakan pengalaman perjalanan Anda bersama supir..." class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-navy-900"></textarea>
+              </div>
+
+              <button type="submit" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-paper-plane text-amber-400"></i>
+                <span>Kirim Rating Supir</span>
+              </button>
+            </form>
+
+            <div class="mt-5">
+              <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2.5">Ulasan Pelanggan Terbaru</h3>
+              <div id="driver-reviews-list" class="space-y-2.5 max-h-60 overflow-y-auto pr-1"></div>
+            </div>
+          </section>
+
+          <!-- Seksi Cek & Bayar Tagihan Booking Existing -->
+          <section
+            id="bayar-booking"
+            class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-emerald-200"
+          >
+            <div class="flex items-center gap-3 mb-4">
+              <span class="w-8 h-8 rounded-lg bg-emerald-600 text-white font-bold flex items-center justify-center text-sm">
+                <i class="fa-solid fa-qrcode"></i>
+              </span>
+              <div>
+                <h2 class="text-lg sm:text-xl font-bold text-navy-900">Bayar / Cek Tagihan QRIS Booking</h2>
+                <p class="text-xs text-slate-500">Punya kode booking (DP atau pelunasan)? Bayar QRIS langsung di sini, otomatis masuk ke Database, Akuntansi &amp; Administrasi.</p>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <input
+                type="text"
+                id="lookup-booking-code"
+                placeholder="Masukkan Kode Booking (contoh: BK-001)"
+                class="flex-1 px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold uppercase focus:outline-none focus:ring-2 focus:ring-emerald-600"
+              />
+              <button
+                type="button"
+                onclick="window.cekBookingUntukBayar()"
+                class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 shrink-0"
+              >
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <span>Cek &amp; Bayar QRIS</span>
+              </button>
+            </div>
+            <div id="lookup-booking-result" class="hidden mt-4"></div>
+          </section>
+        </div>
+
+        <!-- Kolom Kanan: Form Data Penyewa, Kalkulator & Pembayaran QRIS -->
+        <div class="lg:col-span-5 lg:sticky lg:top-24" id="booking-section">
+          <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-md border border-slate-200">
+            <div class="flex items-center gap-3 mb-5 pb-4 border-b border-slate-100">
+              <span class="w-8 h-8 rounded-lg bg-amber-400 text-navy-950 font-bold flex items-center justify-center text-sm">3</span>
+              <div>
+                <h2 class="text-lg sm:text-xl font-bold text-navy-900">Detail &amp; Pembayaran QRIS</h2>
+                <p class="text-xs text-slate-500">QRIS muncul otomatis setelah semua data &amp; DP terisi</p>
+              </div>
+            </div>
+
+            <form id="booking-form" onsubmit="window.submitBooking(event)" class="space-y-4">
+              <div>
+                <label for="renter-name" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                  Nama Lengkap Penyewa <span class="text-red-500">*</span>
+                </label>
+                <div class="relative">
+                  <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400"><i class="fa-solid fa-user"></i></span>
+                  <input
+                    type="text"
+                    id="renter-name"
+                    required
+                    placeholder="Contoh: Budi Santoso"
+                    oninput="window.renderDrivers(); window.updateCalculation()"
+                    class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-navy-900 focus:bg-white transition"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="renter-phone" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                  Nomor WhatsApp Penyewa <span class="text-red-500">*</span>
+                </label>
+                <div class="relative">
+                  <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-emerald-600"><i class="fa-brands fa-whatsapp"></i></span>
+                  <input
+                    type="tel"
+                    id="renter-phone"
+                    required
+                    placeholder="Contoh: 081234567890"
+                    oninput="window.updateCalculation()"
+                    class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-navy-900 focus:bg-white transition"
+                  />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="start-date" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                    Tanggal Mulai <span class="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="date"
+                    id="start-date"
+                    required
+                    onchange="window.updateCalculation()"
+                    class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-navy-900 focus:bg-white transition"
+                  />
+                </div>
+                <div>
+                  <label for="duration" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                    Durasi (Hari) <span class="text-red-500">*</span>
+                  </label>
+                  <div class="flex items-center">
+                    <button type="button" onclick="window.adjustDuration(-1)" aria-label="Kurangi durasi" class="w-11 h-11 rounded-l-xl bg-slate-200 hover:bg-slate-300 active:bg-slate-400 text-navy-900 font-bold flex items-center justify-center transition">
+                      <i class="fa-solid fa-minus text-xs"></i>
+                    </button>
+                    <input
+                      type="number"
+                      id="duration"
+                      value="1"
+                      min="1"
+                      max="30"
+                      required
+                      oninput="window.updateCalculation()"
+                      onchange="window.updateCalculation()"
+                      class="w-full h-11 text-center bg-slate-50 border-y border-slate-300 text-base sm:text-sm font-bold text-navy-900 focus:outline-none"
+                    />
+                    <button type="button" onclick="window.adjustDuration(1)" aria-label="Tambah durasi" class="w-11 h-11 rounded-r-xl bg-slate-200 hover:bg-slate-300 active:bg-slate-400 text-navy-900 font-bold flex items-center justify-center transition">
+                      <i class="fa-solid fa-plus text-xs"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                id="availability-warning"
+                class="hidden rounded-xl bg-red-50 border border-red-200 text-red-800 px-3.5 py-2.5 text-xs font-medium flex items-start gap-2"
+              >
+                <i class="fa-solid fa-calendar-xmark text-red-600 mt-0.5"></i>
+                <span id="availability-warning-text"></span>
+              </div>
+
+              <div id="panel-berkas" class="space-y-3 border-t border-slate-200 pt-4">
+                <p class="text-xs font-bold text-slate-700 uppercase tracking-wider">
+                  Unggah Berkas Identitas <span class="text-red-500">*</span>
+                </p>
+                <div>
+                  <label for="file-ktp" class="block text-xs font-semibold text-slate-600 mb-1">Foto KTP (wajib)</label>
+                  <input type="file" id="file-ktp" accept="image/*" onchange="window.updateCalculation()" class="w-full text-xs file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-slate-200 file:text-slate-700 file:font-semibold" />
+                </div>
+                <div id="wrap-file-sim">
+                  <label for="file-sim" class="block text-xs font-semibold text-slate-600 mb-1">Foto SIM A (wajib untuk Lepas Kunci)</label>
+                  <input type="file" id="file-sim" accept="image/*" onchange="window.updateCalculation()" class="w-full text-xs file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-slate-200 file:text-slate-700 file:font-semibold" />
+                </div>
+              </div>
+
+              <!-- Ringkasan Estimasi Biaya -->
+              <div class="bg-slate-900 text-white rounded-xl p-4 space-y-3 mt-4">
+                <div class="flex items-center justify-between text-xs text-slate-400 border-b border-slate-800 pb-2">
+                  <span>RINGKASAN ESTIMASI BIAYA</span>
+                  <span id="summary-badge" class="px-2 py-0.5 rounded bg-slate-800 text-amber-400 font-semibold">Lepas Kunci</span>
+                </div>
+                <div class="flex justify-between items-start text-sm">
+                  <div>
+                    <p id="summary-car-name" class="font-bold text-white">Toyota Avanza</p>
+                    <p id="summary-car-calc" class="text-xs text-slate-400">Rp 400.000 x 1 hari</p>
+                  </div>
+                  <span id="summary-car-subtotal" class="font-semibold text-slate-200">Rp 400.000</span>
+                </div>
+                <div id="summary-driver-row" class="hidden flex justify-between items-start text-sm border-t border-slate-800/80 pt-2.5">
+                  <div>
+                    <p class="font-bold text-emerald-400 flex items-center gap-1.5"><i class="fa-solid fa-user-tie text-xs"></i> Jasa Supir</p>
+                    <p id="summary-driver-name" class="text-xs text-slate-300">Driver: Pak Hendra Wijaya</p>
+                    <p id="summary-driver-calc" class="text-xs text-slate-400">Rp 150.000 x 1 hari</p>
+                  </div>
+                  <span id="summary-driver-subtotal" class="font-semibold text-emerald-400">Rp 150.000</span>
+                </div>
+                <div class="border-t border-slate-700 pt-3 flex items-center justify-between">
+                  <span class="text-sm font-semibold text-slate-300">Total Biaya Sewa</span>
+                  <span id="summary-total" class="text-xl sm:text-2xl font-extrabold text-amber-400">Rp 400.000</span>
+                </div>
+              </div>
+
+              <!-- Pembayaran QRIS -->
+              <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 space-y-3.5">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded bg-red-600 text-white font-extrabold text-[11px] tracking-wider">QRIS</span>
+                    <span class="text-xs font-bold text-navy-900 uppercase tracking-wider">Pilih Nominal Bayar</span>
+                  </div>
+                  <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
+                    <i class="fa-solid fa-shield-check"></i> Merchant Resmi
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2">
+                  <button type="button" onclick="window.setPaymentPercent(20)" id="btn-pay-20" class="pay-pct-btn p-2.5 rounded-xl border-2 border-slate-200 bg-white text-center transition">
+                    <div class="text-xs font-extrabold text-navy-900">Min. 20%</div>
+                    <div id="pay-amt-20" class="text-[11px] font-bold text-slate-600 mt-0.5">-</div>
+                    <div class="text-[10px] text-slate-400">DP Awal</div>
+                  </button>
+                  <button type="button" onclick="window.setPaymentPercent(50)" id="btn-pay-50" class="pay-pct-btn p-2.5 rounded-xl border-2 border-slate-200 bg-white text-center transition">
+                    <div class="text-xs font-extrabold text-navy-900">DP 50%</div>
+                    <div id="pay-amt-50" class="text-[11px] font-bold text-slate-600 mt-0.5">-</div>
+                    <div class="text-[10px] text-slate-400">Separuh</div>
+                  </button>
+                  <button type="button" onclick="window.setPaymentPercent(100)" id="btn-pay-100" class="pay-pct-btn p-2.5 rounded-xl border-2 border-slate-200 bg-white text-center transition">
+                    <div class="text-xs font-extrabold text-navy-900">100%</div>
+                    <div id="pay-amt-100" class="text-[11px] font-bold text-emerald-700 mt-0.5">-</div>
+                    <div class="text-[10px] text-emerald-700 font-semibold">Lunas</div>
+                  </button>
+                </div>
+
+                <div id="qris-locked-box" class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-left space-y-2">
+                  <p class="text-xs font-bold text-amber-950 flex items-center gap-1.5">
+                    <i class="fa-solid fa-lock text-amber-600"></i>
+                    <span>Kode QRIS akan muncul otomatis setelah semua syarat di bawah terpenuhi:</span>
+                  </p>
+                  <ul id="qris-checklist" class="text-[11px] space-y-1 text-slate-700"></ul>
+                </div>
+
+                <div id="qris-payment-wrapper" class="hidden space-y-3">
+                  <div class="bg-white rounded-xl border border-slate-200 p-4 text-center shadow-sm">
+                    <div class="flex items-center justify-between text-[11px] text-slate-500 border-b border-slate-100 pb-2 mb-3 gap-2">
+                      <span class="font-extrabold text-navy-900">QRIS GPN • NMID: ID1025416272782</span>
+                      <span id="qris-mode-badge" class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">Statis Terverifikasi</span>
+                    </div>
+
+                    <p class="text-[11px] font-bold text-slate-700 uppercase">VATUL MA'RIFATIL WAKHIDAH, MAKANAN &amp; MINUMAI</p>
+                    <p class="text-[10px] text-slate-400 mb-3">Scan via GoPay, OVO, DANA, ShopeePay, BCA, Mandiri, BRI, BNI</p>
+
+                    <div class="inline-flex items-center justify-center p-4 bg-white border-2 border-slate-900 rounded-xl mx-auto shadow-inner">
+                      <div id="dynamic-qris-box" class="w-[208px] h-[208px] flex items-center justify-center bg-white"></div>
+                    </div>
+
+                    <div class="mt-3 bg-emerald-50 border border-emerald-200 rounded-xl p-2.5">
+                      <p class="text-[11px] text-emerald-800 font-medium">
+                        Tagihan yang harus dibayar (<span id="qris-pct-label" class="font-bold">Pilih DP</span>):
+                      </p>
+                      <p id="qris-pay-now" class="text-xl font-extrabold text-emerald-700">-</p>
+                      <p id="qris-remaining-note" class="text-[10px] text-slate-500 mt-0.5">-</p>
+                      <p id="qris-mode-note" class="text-[10px] text-emerald-700 font-semibold mt-1"></p>
+                    </div>
+
+                    <div class="mt-2.5">
+                      <button
+                        type="button"
+                        id="btn-toggle-qris-mode"
+                        onclick="window.toggleQrisMode()"
+                        class="w-full py-1.5 px-3 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 font-semibold text-[11px] transition"
+                      >
+                        Coba Mode Tag Nominal Otomatis (opsional)
+                      </button>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2 mt-2.5">
+                      <button type="button" onclick="window.downloadQrisImage()" class="py-2 px-3 rounded-lg bg-slate-100 hover:bg-slate-200 text-navy-900 font-bold text-[11px] flex items-center justify-center gap-1.5 transition">
+                        <i class="fa-solid fa-download"></i>
+                        <span>Simpan QRIS</span>
+                      </button>
+                      <button type="button" onclick="window.copyPaymentAmount()" class="py-2 px-3 rounded-lg bg-slate-100 hover:bg-slate-200 text-navy-900 font-bold text-[11px] flex items-center justify-center gap-1.5 transition">
+                        <i class="fa-regular fa-copy"></i>
+                        <span>Salin Nominal</span>
+                      </button>
+                    </div>
+
+                    <div class="mt-3 pt-3 border-t border-slate-100 space-y-2 text-left">
+                      <button
+                        type="button"
+                        id="btn-qris-direct-pay"
+                        onclick="window.konfirmasiQrisLangsung()"
+                        class="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs flex items-center justify-center gap-2 shadow-sm transition"
+                      >
+                        <i class="fa-solid fa-bolt"></i>
+                        <span id="btn-qris-direct-text">Konfirmasi Sudah Bayar QRIS</span>
+                      </button>
+                      <div id="qris-direct-status" class="hidden text-[11px] bg-emerald-50 border border-emerald-300 text-emerald-900 rounded-xl p-2.5 font-medium"></div>
+                    </div>
+                  </div>
+
+                  <div class="pt-1">
+                    <label for="file-payment-proof" class="block text-xs font-bold text-slate-700 mb-1">
+                      Unggah Bukti Pembayaran QRIS <span class="text-slate-400 font-normal">(Opsional)</span>
+                    </label>
+                    <input
+                      type="file"
+                      id="file-payment-proof"
+                      accept="image/*"
+                      onchange="window.previewPaymentProof(event)"
+                      class="w-full text-xs file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-emerald-600 file:text-white file:font-semibold hover:file:bg-emerald-700 cursor-pointer"
+                    />
+                    <div id="payment-proof-preview-wrap" class="hidden mt-2 relative bg-white p-2 rounded-xl border border-emerald-300">
+                      <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-[11px] font-bold text-emerald-700 flex items-center gap-1"><i class="fa-solid fa-receipt"></i> Bukti Bayar Terlampir</span>
+                        <button type="button" onclick="window.clearPaymentProof()" class="text-[11px] text-red-600 hover:underline font-semibold">Hapus</button>
+                      </div>
+                      <img id="payment-proof-preview" src="" alt="Preview Bukti Bayar" class="w-full max-h-40 object-contain rounded-lg bg-slate-100" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                id="btn-submit-booking"
+                class="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-navy-950 font-extrabold text-base shadow-lg shadow-amber-500/20 transition transform active:scale-[0.99] flex items-center justify-center gap-2 min-h-[52px]"
+              >
+                <i class="fa-solid fa-check-circle"></i>
+                <span>Konfirmasi &amp; Booking Sekarang</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Floating Bottom Bar Mobile -->
+    <div
+      id="mobile-floating-bar"
+      class="fixed bottom-0 inset-x-0 z-30 lg:hidden bg-navy-950/95 backdrop-blur-md text-white border-t border-slate-800 px-4 py-3 shadow-[0_-8px_25px_rgba(0,0,0,0.3)]"
+    >
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="text-[11px] text-slate-400 truncate" id="mobile-bar-car">Toyota Avanza</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-amber-400 font-semibold shrink-0" id="mobile-bar-service">Lepas Kunci</span>
+          </div>
+          <p id="mobile-bar-total" class="text-lg font-extrabold text-amber-400 leading-tight">Rp 400.000</p>
+        </div>
+        <a
+          href="#booking-section"
+          class="shrink-0 bg-amber-400 hover:bg-amber-500 active:scale-95 text-navy-950 font-extrabold text-sm px-5 py-3 rounded-xl shadow-md transition flex items-center gap-2 min-h-[46px]"
+        >
+          <span>Bayar QRIS</span>
+          <i class="fa-solid fa-arrow-down text-xs"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-navy-950 text-slate-400 py-8 border-t border-slate-800 mt-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-center sm:text-left">
+        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+          <span class="font-bold text-white text-sm lowercase">numpang<span class="text-amber-400">.id</span></span>
+          <span>• Layanan Rental Mobil Cepat &amp; Terpercaya</span>
+          <span>•</span>
+          <a href="login.html" class="text-amber-400 hover:underline font-semibold">Portal Login Internal (Staff &amp; Owner)</a>
+        </div>
+        <p>&copy; 2026 Numpang.id Indonesia. Seluruh armada dilindungi asuransi.</p>
+      </div>
+    </footer>
+
+    <!-- Modal Ringkasan Sukses -->
+    <div id="success-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/80 backdrop-blur-sm p-4 overflow-y-auto">
+      <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200 my-auto">
+        <div class="bg-navy-900 text-white p-5 text-center relative">
+          <button type="button" onclick="window.closeSuccessModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white w-8 h-8 rounded-full flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+          <div class="w-14 h-14 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-3xl mx-auto mb-3">
+            <i class="fa-solid fa-circle-check"></i>
+          </div>
+          <p class="text-xs font-bold tracking-wider lowercase text-amber-400 mb-0.5">numpang.id</p>
+          <h3 class="text-xl font-extrabold">Booking &amp; Bukti Bayar Terkirim!</h3>
+          <p class="text-xs text-slate-300 mt-1">
+            Kode Referensi: <span id="modal-booking-code" class="font-mono font-bold text-amber-400">#NMP</span>
+          </p>
+        </div>
+
+        <div class="p-5 space-y-3 text-sm">
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2 text-xs sm:text-sm">
+            <div class="flex justify-between"><span class="text-slate-500">Penyewa</span><span id="modal-name" class="font-bold text-navy-900">-</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">No. WhatsApp</span><span id="modal-phone" class="font-semibold text-navy-900">-</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Armada Mobil</span><span id="modal-car" class="font-bold text-navy-900">-</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Tipe Layanan</span><span id="modal-service" class="font-bold text-navy-900">-</span></div>
+            <div id="modal-driver-row" class="hidden flex justify-between"><span class="text-slate-500">Supir Pilihan</span><span id="modal-driver" class="font-bold text-emerald-700">-</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Mulai &amp; Durasi</span><span id="modal-schedule" class="font-semibold text-navy-900">-</span></div>
+            <div class="border-t border-slate-200 pt-2 flex justify-between items-center">
+              <span class="text-slate-600 font-semibold">Total Biaya Sewa</span><span id="modal-total" class="font-bold text-navy-900">-</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-slate-600 font-semibold">Dibayar via QRIS</span><span id="modal-paid-qris" class="font-extrabold text-emerald-700">-</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-slate-500">Sisa Pelunasan</span><span id="modal-remaining-qris" class="font-semibold text-slate-700">-</span>
+            </div>
+          </div>
+
+          <div id="modal-rule-note" class="text-xs bg-amber-50 text-amber-900 border border-amber-200 rounded-xl p-3"></div>
+
+          <div class="pt-2 space-y-2.5">
+            <a id="modal-wa-admin-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md transition">
+              <i class="fa-brands fa-whatsapp text-lg"></i>
+              <span>Kirim Detail &amp; Konfirmasi ke WA Admin</span>
+            </a>
+            <button type="button" onclick="window.closeSuccessModal()" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition">
+              Tutup &amp; Kembali ke Halaman
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="booking-app.js"></script>
+  </body>
+</html>
